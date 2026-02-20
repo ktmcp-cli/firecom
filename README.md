@@ -1,15 +1,33 @@
-![Banner](https://raw.githubusercontent.com/ktmcp-cli/firecom/main/banner.svg)
-
 > "Six months ago, everyone was talking about MCPs. And I was like, screw MCPs. Every MCP would be better as a CLI."
 >
-> — [Peter Steinberger](https://twitter.com/steipete), Founder of OpenClaw
+> — [Peter Steinberger](https://twitter.com/steipete), Founder of OpenClaw  
 > [Watch on YouTube (~2:39:00)](https://www.youtube.com/@lexfridman) | [Lex Fridman Podcast #491](https://lexfridman.com/peter-steinberger/)
 
-# Fire Financial Services CLI
+# Fire Financial Services Business API CLI
 
-> **Warning: Unofficial CLI** - Not officially sponsored or affiliated with Fire Financial Services.
+A production-ready command-line interface for the [fire.com](https://fire.com) Fire Financial Services Business API. Business banking, accounts, transactions, payment batches directly from your terminal.
 
-Command-line interface for the Fire Financial Services business banking API. Manage accounts, transactions, payees, payment batches, and direct debits from your terminal.
+> **Disclaimer**: This is an unofficial CLI tool and is not affiliated with, endorsed by, or supported by fire.com.
+
+## Features
+
+- **Accounts** — View account details and balances
+- **Transactions** — Access transaction history
+- **Payees** — Manage payment recipients
+- **Payment Batches** — Create and manage payment batches
+- **Bearer Auth** — OAuth2-style access token authentication
+- **JSON output** — All commands support `--json` for scripting and piping
+- **Colorized output** — Clean, readable terminal output with chalk
+
+## Why CLI > MCP
+
+MCP servers are complex, stateful, and require a running server process. A CLI is:
+
+- **Simpler** — Just a binary you call directly
+- **Composable** — Pipe output to other tools
+- **Scriptable** — Use in shell scripts, CI/CD pipelines, cron jobs
+- **Debuggable** — See exactly what's happening with `--json` flag
+- **AI-friendly** — AI agents can call CLIs just as easily as MCPs, with less overhead
 
 ## Installation
 
@@ -17,90 +35,47 @@ Command-line interface for the Fire Financial Services business banking API. Man
 npm install -g @ktmcp-cli/firecom
 ```
 
-## Setup
+## Authentication Setup
+
+### Configure the CLI
 
 ```bash
-firecom config set --api-key <your-api-key>
+firecom config set --api-key YOUR_API_KEY
+# or for token-based:
+firecom config set --access-token YOUR_ACCESS_TOKEN
 ```
 
-Get your API key from the Fire dashboard at [https://fire.com](https://fire.com).
-
-## Commands
-
-### Config
+### Verify
 
 ```bash
-firecom config set --api-key <key>
 firecom config show
 ```
 
-### Accounts
+## Commands
+
+See help for all available commands:
 
 ```bash
-firecom accounts list
-firecom accounts get <account-id>
-firecom accounts balance <account-id>
-```
-
-### Transactions
-
-```bash
-firecom transactions list <account-id>
-firecom transactions list <account-id> --from 2024-01-01 --to 2024-12-31
-firecom transactions list <account-id> --limit 100
-firecom transactions pending <account-id>
-```
-
-### Payees
-
-```bash
-firecom payees list
-firecom payees list --type BANK_ACCOUNT
-firecom payees get <payee-id>
-```
-
-### Payments
-
-```bash
-# Send a payment
-firecom payments send \
-  --from <ican> \
-  --payee <payee-id> \
-  --amount 10000 \
-  --currency EUR \
-  --ref "Invoice payment" \
-  --my-ref "INV-001"
-
-# Batch payments
-firecom payments batches
-firecom payments create-batch --type BANK_TRANSFER --currency EUR
-firecom payments submit-batch <batch-uuid>
-firecom payments cancel-batch <batch-uuid>
-```
-
-### Direct Debits
-
-```bash
-firecom direct-debits list <account-id>
-firecom direct-debits get <dd-uuid>
-firecom direct-debits cancel <dd-uuid>
+firecom --help
+firecom <command> --help
 ```
 
 ## JSON Output
 
-All commands support `--json` for structured output:
+All commands support `--json` for machine-readable output:
 
 ```bash
-firecom accounts list --json
-firecom transactions list <id> --json
-firecom payees list --json
+firecom <command> --json
 ```
 
-## Notes
+## Contributing
 
-- Amounts are in cents (minor currency units)
-- ICAN is Fire's internal account number
+Issues and pull requests are welcome at [github.com/ktmcp-cli/firecom](https://github.com/ktmcp-cli/firecom).
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE) for details.
+
+---
+
+Part of the [KTMCP CLI](https://killthemcp.com) project — replacing MCPs with simple, composable CLIs.

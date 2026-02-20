@@ -1,18 +1,19 @@
 {
   "name": "@ktmcp-cli/firecom",
   "version": "1.0.0",
-  "description": "Production-ready CLI for Fire Financial Services business banking API",
+  "description": "Production-ready CLI for Fire Financial Services Business API - business banking, accounts, transactions, payments",
   "type": "module",
   "main": "src/index.js",
   "bin": {
     "firecom": "bin/firecom.js"
   },
-  "keywords": ["firecom", "fire", "cli", "api", "ktmcp", "banking", "fintech"],
+  "keywords": ["fire","banking","payments","fintech","cli","api","ktmcp"],
   "author": "KTMCP",
   "license": "MIT",
   "dependencies": {
     "commander": "^12.0.0",
     "axios": "^1.6.7",
+    "dotenv": "^16.4.1",
     "chalk": "^5.3.0",
     "ora": "^8.0.1",
     "conf": "^12.0.0"
@@ -24,5 +25,8 @@
     "type": "git",
     "url": "git+https://github.com/ktmcp-cli/firecom.git"
   },
-  "homepage": "https://killthemcp.com/firecom-cli"
+  "homepage": "https://killthemcp.com/firecom-cli",
+  "bugs": {
+    "url": "https://github.com/ktmcp-cli/firecom/issues"
+  }
 }
